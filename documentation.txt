@@ -1,0 +1,16 @@
+INITIAL DATA:
+
+songs.txt
+SONG_ID|TITLE|ARTIST|GENRE
+# example
+S1|MARIPOSA|Peach Tree Rascals|Indie
+
+playlists.txt
+ID|PLAYLIST|MOOD
+#example
+P1|Liked Songs|Happy
+
+listening.txt
+ID|PLAYCOUNT|RATING
+# example
+S1|1000|5
