@@ -57,16 +57,14 @@ def fetch_listening() -> list[dict[str, str]]:
         for _ in file.readlines():
             raw_lines = _.split("|")
             raw_listening.append({
-                "id": raw_lines[0],
-                "song_id": raw_lines[1],
-                "playcount": raw_lines[2],
-                "rating": raw_lines[3]
+                "song_id": raw_lines[0],
+                "playcount": raw_lines[1],
+                "rating": raw_lines[2]
             })
             
     # EXAMPLE OUTPUT
     # [
     #   {
-    #      'id': 'L1', 
     #      'SONG_id': 'S1', 
     #      'playcount': '1000', 
     #      'rating': '5'
