@@ -1,9 +1,6 @@
 # Final Project
 
 # Take all songs data in songs.txt.
-# How it works:
-# Concept:
-# 1. w
 def fetch_songs() -> list[dict[str, str]]:
     raw_songs: list[dict[str, str]] = []
     with open("songs.txt", "r") as file:
@@ -43,9 +40,36 @@ def fetch_playlists() -> list[dict[str, str]]:
                 "playlist": raw_playlist_line[1],
                 "mood": raw_playlist_line[2],
             })
+            
+    # EXAMPLE OUTPUT
+    # [
+    #   {
+    #      'id': 'P1', 
+    #      'playlist': 'Liked Songs', 
+    #      'mood': 'Happy'
+    #   }
+    # ]
     return raw_playlists
 
-# fetch_songs()
-# print(fetch_songs())
-
-print(fetch_playlists())
+def fetch_listening() -> list[dict[str, str]]:
+    raw_listening: list[dict[str, str]] = []
+    with open("listening.txt", "r") as file:
+        for _ in file.readlines():
+            raw_lines = _.split("|")
+            raw_listening.append({
+                "id": raw_lines[0],
+                "song_id": raw_lines[1],
+                "playcount": raw_lines[2],
+                "rating": raw_lines[3]
+            })
+            
+    # EXAMPLE OUTPUT
+    # [
+    #   {
+    #      'id': 'L1', 
+    #      'SONG_id': 'S1', 
+    #      'playcount': '1000', 
+    #      'rating': '5'
+    #   }
+    # ]
+    return raw_listening

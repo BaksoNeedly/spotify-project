@@ -13,4 +13,4 @@ P1|Liked Songs|Happy
 listening.txt
 LISTENING_ID|SONG_ID|PLAYCOUNT|RATING
 # example
-S1|1000|5
+L1|S1|1000|5
