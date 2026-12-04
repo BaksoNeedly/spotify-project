@@ -71,3 +71,46 @@ def fetch_listening() -> list[dict[str, str]]:
     #   }
     # ]
     return raw_listening
+
+def display_playlist():
+    songs = fetch_songs()
+    listening = fetch_listening()
+
+    songs.sort(key=lambda song: song["title"])
+
+    print("\n===== PLAYLIST =====")
+
+    for song in songs:
+        playcount = "0"
+        rating = "0"
+
+        for record in listening:
+            if record["song_id"] == song["id"]:
+                playcount = record["playcount"]
+                rating = record["rating"]
+
+        print("Title:", song["title"])
+        print("Artist:", song["artist"])
+        print("Genre:", song["genre"])
+        print("Play Count:", playcount)
+        print("Rating:", rating)
+        print("--------------------")
+
+def main():
+    while True:
+        display_playlist()
+
+        choice = input("\nDo you want to continue? (yes/no): ")
+
+        if choice.lower() == "no":
+            print("Goodbye! Thanks for listening!")
+            break
+        
+        elif choice.lower() == "yes":
+            print("Continuing...\n")
+
+        else:
+            print("Invalid answer. Please enter yes or no.")
+
+
+main()
