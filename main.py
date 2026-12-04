@@ -72,6 +72,30 @@ def fetch_listening() -> list[dict[str, str]]:
     # ]
     return raw_listening
 
+def fetch_playlist_songs(playlist_id: str) -> list[str]:
+    songs: list[str] = []
+    with open("playlist_songs.txt", "r") as file:
+        for raw_line in file.readlines():
+            line = raw_line.strip().split("|", 1)
+            
+            # When there is an playlist_songs 'P1' without following '|...' or 'P1|S1', so skip it.
+            if len(line) != 2:
+                continue
+            
+            current_playlist_id, songs_data = line
+            if not current_playlist_id or not songs_data:
+                continue
+            
+            if current_playlist_id != playlist_id:
+                continue
+            
+            for song in songs_data.split(";"):
+                song.strip()
+                if song and not song in songs:
+                    songs.append(song)            
+    songs.sort()
+    return songs
+
 def display_playlist():
     songs = fetch_songs()
     listening = fetch_listening()
