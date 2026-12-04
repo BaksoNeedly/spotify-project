@@ -14,3 +14,9 @@ listening.txt
 SONG_ID|PLAYCOUNT|RATING
 # example
 S1|1000|5
+
+playlist_songs.txt
+PLAYLIST_ID|SONG_ID
+
+POSSIBLE ERRORS:
+1. DATA
