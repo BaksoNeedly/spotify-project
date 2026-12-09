@@ -99,12 +99,30 @@ def fetch_playlist_songs(playlist_id: str) -> list[str]:
 def display_playlist():
     songs = fetch_songs()
     listening = fetch_listening()
+    playlists = fetch_playlists()
+
+    print("\n===== PLAYLISTS =====")
+
+    for playlist in playlists:
+        print(playlist["id"], "-", playlist["playlist"])
+
+    playlist_id = input("\nEnter playlist ID: ")
+
+    selected_songs = fetch_playlist_songs(playlist_id)
+
+    if not selected_songs:
+        print("No songs found in this playlist.")
+        return
 
     songs.sort(key=lambda song: song["title"])
 
-    print("\n===== PLAYLIST =====")
+    print("\n===== SELECTED PLAYLIST =====")
 
     for song in songs:
+
+        if song["id"] not in selected_songs:
+            continue
+
         playcount = "0"
         rating = "0"
 
