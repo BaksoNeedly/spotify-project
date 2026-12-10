@@ -1,0 +1,19 @@
+WHEN YOU WANT TO TAKE ALL SONGS DATA.
+-> fetch_songs()
+
+> WHEN YOU WANT TO TAKE SPESIFIC SONG DATA BY AN ID.
+> BUT WHEN THE SONG IS NOT FOUND, RETURN NONE.
+> Output:
+[
+  {
+    'id': 'S1', 
+    'title': 'MARIPOSA', 
+    'artist': 'Peach Tree Rascals', 
+    'genre': 'Indie'
+    }
+]
+-> fetch_song(id)
+
+
+WHEN YOU WANT TO TAKE ALL PLAYLISTS.
+-> fetch_playlists()
