@@ -1,1 +1,3 @@
-S1|MARIPOSA|Peach Tree Rascals|Indie
+S1|MARIPOSA|Peach Tree Rascals|Indie    
+S2|MARIPOSA|Peach Tree Rascals|Indie    
+S4|MARIPOSA|Peach Tree Rascals|Indie    

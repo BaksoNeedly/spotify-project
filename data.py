@@ -28,6 +28,33 @@ def fetch_songs() -> list[dict[str, str]]:
     # ]
     return raw_songs
 
+# Search for a song by id, then return data. But when the song is not found, then return None.
+def fetch_song(target_id: str) -> dict[str, str] | None:
+    songs = fetch_songs()
+    
+    target_song = None
+    
+    if not songs:
+        return None
+    
+    for song in songs:
+        song_id = song.get("id")
+        if not song_id:
+            continue
+        
+        target_song = song
+        
+    # EXAMPLE OUTPUT
+    # [
+    #   {
+    #      'id': 'S1', 
+    #      'title': 'MARIPOSA', 
+    #      'artist': 'Peach Tree Rascals', 
+    #      'genre': 'Indie'
+    #   }
+    # ]
+    return target_song
+
 # Take all playlists in playlists.txt.
 def fetch_playlists() -> list[dict[str, str]]:
     raw_playlists: list[dict[str, str]] = []
@@ -51,7 +78,7 @@ def fetch_playlists() -> list[dict[str, str]]:
     return raw_playlists
 
 # Take all listenings data in listening.txt.
-def fetch_listening() -> list[dict[str, str]]:
+def fetch_listenings() -> list[dict[str, str]]:
     raw_listening: list[dict[str, str]] = []
     with open("listening.txt", "r") as file:
         for _ in file.readlines():
@@ -95,4 +122,32 @@ def fetch_playlist_songs(playlist_id: str) -> list[str]:
                 if song and not song in songs:
                     songs.append(song)            
     songs.sort()
+    
+    # EXAMPLE OUTPUT
+    # [
+    #   'S1',
+    #   'S2
+    # ]
+    #
     return songs
+
+# Get the next song id.
+# Providing an id for 'add new song' function.
+def get_next_song_id() -> str:
+    songs = fetch_songs()
+    
+    if not songs:
+        return "S0"
+    
+    ids: list[int] = []
+    for song in songs:
+        id = song.get("id")
+        
+        if not id:
+            return "S0"
+        
+        ids.append(int(id[1:]))
+        
+    # EXAMPLE OUTPUT
+    # S2
+    return f"S{max(ids)+1}"
