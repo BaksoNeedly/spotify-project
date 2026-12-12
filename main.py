@@ -116,7 +116,7 @@ def display_playlist():
 
     songs.sort(key=lambda song: song["title"])
 
-    print("\n===== SELECTED PLAYLIST =====")
+    print("\n===== PLAYLIST =====")
 
     for song in songs:
 
