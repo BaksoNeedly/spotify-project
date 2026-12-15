@@ -140,19 +140,32 @@ def display_playlist():
 
 def main():
     while True:
-        display_playlist()
+        print("\n===== MUSIC PLAYLIST MANAGER =====")
+        print("1. Display Playlist")
 
-        choice = input("\nDo you want to continue? (yes/no): ")
+        choice = input("\nEnter your choice: ")
 
-        if choice.lower() == "no":
-            print("Goodbye! Thanks for listening!")
-            break
-        
-        elif choice.lower() == "yes":
-            print("Continuing...\n")
+        match choice:
+            case "1":
+                display_playlist()
 
-        else:
-            print("Invalid answer. Please enter yes or no.")
+                while True:
+                    continue_choice = input(
+                        "\nDo you want to continue? (yes/no): "
+                    )
+
+                    if continue_choice.lower() == "yes":
+                        break
+
+                    elif continue_choice.lower() == "no":
+                        print("Goodbye! Thanks for listening!")
+                        return
+
+                    else:
+                        print("Invalid answer. Please enter yes or no.")
+
+            case _:
+                print("Invalid choice. Please enter 1.")
 
 
 main()
