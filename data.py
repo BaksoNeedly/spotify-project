@@ -132,7 +132,7 @@ def fetch_playlist_songs(playlist_id: str) -> list[str]:
     return songs
 
 # Get the next song id.
-# Providing an id for 'add new song' function.
+# Providing an id for 'save song' function.
 def get_next_song_id() -> str:
     songs = fetch_songs()
     
@@ -151,3 +151,13 @@ def get_next_song_id() -> str:
     # EXAMPLE OUTPUT
     # S2
     return f"S{max(ids)+1}"
+
+
+# Store song to storage.
+def save_song(title: str, artist: str, genre: str) -> None:
+    id = get_next_song_id()
+    song_format = f"\n{id}|{title}|{artist}|{genre}"
+    
+    # a means append
+    with open("songs.txt", "a") as f:
+        f.write(song_format)
