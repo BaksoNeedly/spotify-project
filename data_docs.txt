@@ -17,3 +17,7 @@ WHEN YOU WANT TO TAKE ALL SONGS DATA.
 
 WHEN YOU WANT TO TAKE ALL PLAYLISTS.
 -> fetch_playlists()
+
+> WHEN YOU WANT TO GET THE NEXT ID OF SONG.
+> Example Output: 'S1'
+-> get_next_song_id()
