@@ -85,33 +85,45 @@ def display_playlist():
         print("Rating:", rating)
         print("--------------------")
 
-def main():
-    while True:
-        print("\n===== MUSIC PLAYLIST MANAGER =====")
-        print("1. Display Playlist")
+# Import the playlist menu from display.py
+from display import playlists_menu
 
+
+# Main program
+def main():
+
+    # Keep showing the main menu until the user exits
+    while True:
+
+        # Display the main menu
+        print("\n===== MUSIC PLAYLIST MANAGER =====")
+        print("1. Songs")
+        print("2. Playlists")
+        print("3. Listening Log")
+        print("4. Listening Summary")
+        print("5. Export Summary")
+        print("6. Exit")
+
+        # Ask the user to choose an option
         choice = input("\nEnter your choice: ")
 
-        match choice:
+        match(choice):
             case "1":
-                display_playlist()
-
-                while True:
-                    continue_choice = input(
-                        "\nDo you want to continue? (yes/no): "
-                    )
-
-                    if continue_choice.lower() == "yes":
-                        break
-
-                    elif continue_choice.lower() == "no":
-                        print("Goodbye! Thanks for listening!")
-                        return
-
-                    else:
-                        print("Invalid answer. Please enter yes or no.")
-
+                print("Songs menu")
+            case "2":
+                playlists_menu()
+            case "3":
+                print("Listening Log menu")
+            case "4":
+                print("Listening Summary menu")
+            case "5":
+                print("Export Summary")
+            case "6":
+                print("Goodbye! Thanks for listening!")
+                break
             case _:
-                print("Invalid choice. Please enter 1.")
+                print("Invalid choice. Please enter 1-6.")
 
+
+# Start the program
 main()
