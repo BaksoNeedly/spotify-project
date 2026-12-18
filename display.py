@@ -17,7 +17,7 @@ def display_playlist(playlist_id):
     # Get the song IDs belonging to the selected playlist
     selected_songs = fetch_playlist_songs(playlist_id)
 
-    print("\n===== PLAYLIST =====")
+    print("\n[ PLAYLIST ]")
 
     # Check if the playlist has no songs
     if not selected_songs:
@@ -62,7 +62,7 @@ def view_playlists():
     # Get all playlists from playlists.txt
     playlists = fetch_playlists()
 
-    print("\n===== YOUR PLAYLISTS =====")
+    print("\n[ YOUR PLAYLISTS ]")
 
     # Check if there are no playlists
     if not playlists:
@@ -102,7 +102,7 @@ def add_playlist():
     # Get the existing playlists
     playlists = fetch_playlists()
 
-    print("\n===== ADD PLAYLIST =====")
+    print("\n[ADD PLAYLIST]")
 
     # Ask the user for the playlist name
     name = input("Enter playlist name: ")
@@ -212,7 +212,7 @@ def playlists_menu():
     while True:
 
         # Display the playlist menu
-        print("\n===== PLAYLIST MENU =====")
+        print("\n[PLAYLIST MENU]")
         print("1. View Your Playlists")
         print("2. Add a Playlist")
         print("3. Add Song to Playlist")
