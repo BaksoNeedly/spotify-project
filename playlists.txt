@@ -1,3 +1,7 @@
 P1|Liked Songs|Happy
 P2|Acumalaka|Happy
 P3|ACUMUALAKAIRUL|Bad
+P4|ROCK|RAP
+P5|KAKI|KEPALA
+
+P6|hiphop|high

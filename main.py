@@ -48,7 +48,7 @@ def display_playlist():
     listening = fetch_listenings()
     playlists = fetch_playlists()
 
-    print("\n===== PLAYLISTS =====")
+    print("\n[PLAYLITS]")
 
     for playlist in playlists:
         print(playlist["id"], "-", playlist["playlist"])
@@ -63,7 +63,7 @@ def display_playlist():
 
     songs.sort(key=lambda song: song["title"])
 
-    print("\n===== PLAYLIST =====")
+    print("\n[PLAYLIST]")
 
     for song in songs:
 
@@ -96,7 +96,7 @@ def main():
     while True:
 
         # Display the main menu
-        print("\n===== MUSIC PLAYLIST MANAGER =====")
+        print("\n[MUSIC PLAYLIST MANAGER]")
         print("1. Songs")
         print("2. Playlists")
         print("3. Listening Log")
