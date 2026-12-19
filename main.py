@@ -1,48 +1,57 @@
 from data import fetch_playlists
 from data import fetch_playlist_songs
 # from data import fetch_listenings
-from data import fetch_songs
+from data import fetch_song
 from data import fetch_songs
 from data import fetch_listenings
+from data import fetch_songs_by_genre  
 
-# def generate_listening_summary():
-#     playlists = fetch_playlists()
+def generate_listening_summary():
+    playlists = fetch_playlists()
     
-#     print("=== LISTENING SUMMARY ===")
-#     print("Total Songs per Playlist:")
-#     for playlist in playlists:
-#         playlist_id = playlist.get("id", None)
-#         playlist_name = playlist.get("playlist", None)
-#         playlist_mood = playlist.get("mood", None)
+    print("=== LISTENING SUMMARY ===")
+    print("Total Songs per Playlist:")
+    for playlist in playlists:
+        playlist_id = playlist.get("id", None)
+        playlist_name = playlist.get("playlist", None)
+        playlist_mood = playlist.get("mood", None)
         
-#         if not playlist_id or not playlist_name or not playlist_mood:
-#             continue
+        if not playlist_id or not playlist_name or not playlist_mood:
+            continue
         
-#         playlist_songs = fetch_playlist_songs(playlist_id)
-#         print(f"- {playlist_name} ({playlist_id}): {len(playlist_songs)} song(s)")
+        playlist_songs = fetch_playlist_songs(playlist_id)
+        print(f"- {playlist_name} ({playlist_id}): {len(playlist_songs)} song(s)")
 
-#     most_played_song = None
-#     print(f"Most-Played Song:")
-#     for listening in fetch_listenings():
-#         song_id = listening.get("song_id", None)
-#         playcount = listening.get("playcount", None)
-#         rating = listening.get("rating", None)
+    most_played_listening = None
+    for listening in fetch_listenings():
+        song_id = listening.get("song_id", None)
+        playcount = listening.get("playcount", None)
+        rating = listening.get("rating", None)
         
-#         if not song_id or not playcount or not rating:
-#             continue
+        if not song_id or not playcount or not rating:
+            continue
         
-#         last_paycount = None
-#         if not last_paycount:
-#             last_paycount = playcount
-#             continue
-        
-        
-#         if last_paycount:
-#             if playcount >= last_paycount:
-#                 most_played_song = listening
-        
-        
-#         print(f"- {fetch_song(most_played_song.get("song_id")).get("song_name") }" if most_played_song is not None else "")
+        if not most_played_listening:
+            most_played_listening = listening
+        elif int(most_played_listening.get("playcount", 0)) < int(playcount):
+            most_played_listening = listening
+
+    print(f"Most-Played Song:")
+    desc_most_played_song = None
+    
+    if most_played_listening:
+        most_played_song_id = most_played_listening.get("song_id", None)
+        most_played_playcount = most_played_listening.get("playcount")
+        if most_played_song_id and most_played_playcount:
+            most_played_song = fetch_song(most_played_song_id)
+            if most_played_song:
+                most_played_song_title = most_played_song.get("title")
+                most_played_song_artist = most_played_song.get("artist")
+                if most_played_song_title and most_played_song_artist:
+                    desc_most_played_song = f"{most_played_song_title} by {most_played_song_artist} ({most_played_playcount} plays)"
+                    
+    print("- " + str(desc_most_played_song if not None else "None"))
+
 def display_playlist():
     songs =     fetch_songs()
     listening = fetch_listenings()
@@ -114,4 +123,4 @@ def main():
             case _:
                 print("Invalid choice. Please enter 1.")
 
-main()
+# main()

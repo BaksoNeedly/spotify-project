@@ -1,1 +1,3 @@
-# DISPLAY
+from main import generate_listening_summary
+
+generate_listening_summary()

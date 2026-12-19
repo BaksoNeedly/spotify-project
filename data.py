@@ -31,15 +31,13 @@ def fetch_songs() -> list[dict[str, str]]:
 # Search for a song by id, then return data. But when the song is not found, then return None.
 def fetch_song(target_id: str) -> dict[str, str] | None:
     songs = fetch_songs()
-    
     target_song = None
     
     if not songs:
         return None
-    
     for song in songs:
         song_id = song.get("id")
-        if not song_id:
+        if not song_id or song_id != target_id:
             continue
         
         target_song = song
@@ -161,3 +159,40 @@ def save_song(title: str, artist: str, genre: str) -> None:
     # a means append
     with open("songs.txt", "a") as f:
         f.write(song_format)
+        
+def fetch_songs_by_genre(genre: str) -> list[dict[str, str]]:
+    results: list[dict[str, str]] = []
+    
+    for song in fetch_songs():
+        song_genre = song.get("genre")
+        if not song_genre or song_genre != genre:
+            continue
+        
+        results.append(song)
+        
+    return results
+
+def get_top_song() -> dict[str, str]:
+    result: dict[str, str] = {}
+    
+    for listening in fetch_listenings():
+        playcount = int(listening.get("playcount", 0))
+        
+        if not playcount:
+            continue
+        
+        if not result:
+            result = listening
+        elif playcount > int(result.get("playcount", 0)):
+            result = listening
+    
+    return result
+            
+def get_top_genre_song() -> dict[str, str]:
+    results: dict[str, str] = {}
+    
+    top_song = get_top_song()
+    genre = top_song.get("genre")
+    if genre:
+        pass
+    return results
