@@ -1,16 +1,16 @@
 from data import fetch_listening, fetch_playlists, get_top_genre_song
 from data import fetch_playlist_songs
-# from data import fetch_listenings
 from data import fetch_song
-from data import fetch_songs
 from data import fetch_listenings
-from songs import log_listening
 
-def generate_listening_summary():
+def export_summary() -> None:
+    with open("summary.txt", "w") as file:
+        file.write(generate_listening_summary())
+
+def generate_listening_summary() -> str:
     playlists = fetch_playlists()
     
-    print("[ LISTENING SUMMARY ]")
-    print("Total Songs per Playlist:")
+    total_songs_str = "None"
     for playlist in playlists:
         playlist_id = playlist.get("id", None)
         playlist_name = playlist.get("playlist", None)
@@ -19,8 +19,9 @@ def generate_listening_summary():
         if not playlist_id or not playlist_name or not playlist_mood:
             continue
         
+        total_songs_str = ""
         playlist_songs = fetch_playlist_songs(playlist_id)
-        print(f"- {playlist_name} ({playlist_id}): {len(playlist_songs)} song(s)")
+        total_songs_str += (f"- {playlist_name} ({playlist_id}): {len(playlist_songs)} song(s)\n")
 
     most_played_listening = None
     for listening in fetch_listenings():
@@ -36,7 +37,6 @@ def generate_listening_summary():
         elif int(most_played_listening.get("playcount", 0)) < int(playcount):
             most_played_listening = listening
 
-    print(f"Most-Played Song:")
     desc_most_played_song = None
     
     if most_played_listening:
@@ -50,9 +50,8 @@ def generate_listening_summary():
                 if most_played_song_title and most_played_song_artist:
                     desc_most_played_song = f"{most_played_song_title} by {most_played_song_artist} ({most_played_playcount} plays)"
                     
-    print("- " + str(desc_most_played_song if not None else "None"))
     
-    print("Most Played Genre:")
+    desc_most_played_genre = None
     top_genre = get_top_genre_song()
     if top_genre:
         top_genre_name = top_genre[0]
@@ -65,89 +64,56 @@ def generate_listening_summary():
                     playcount = genre_listening_song.get("playcount")
                     if playcount:
                         total_playcount += int(playcount)
-        print(f"- {top_genre_name} ({str(total_playcount)} plays)")
+        desc_most_played_genre = f"{top_genre_name} ({total_playcount} plays)"
+        
+    return (
+        "[ LISTENING SUMMARY ]\n"
+        "Total Songs per Playlist\n"
+        f"{total_songs_str.rstrip()}\n\n"
+        "Most-Played Song:\n"
+        f"- {desc_most_played_song if desc_most_played_song is not None else 'None'}\n\n"
+        "Most-Played Genre:\n"
+        f"- {desc_most_played_genre if desc_most_played_genre is not None else 'None'}"
+    )
+        
+# def display_playlist():
+#     songs =     fetch_songs()
+#     listening = fetch_listenings()
+#     playlists = fetch_playlists()
 
-def display_playlist():
-    songs =     fetch_songs()
-    listening = fetch_listenings()
-    playlists = fetch_playlists()
+#     print("\n[PLAYLITS]")
 
-    print("\n[PLAYLITS]")
+#     for playlist in playlists:
+#         print(playlist["id"], "-", playlist["playlist"])
 
-    for playlist in playlists:
-        print(playlist["id"], "-", playlist["playlist"])
+#     playlist_id = input("\nEnter playlist ID: ")
 
-    playlist_id = input("\nEnter playlist ID: ")
+#     selected_songs = fetch_playlist_songs(playlist_id)
 
-    selected_songs = fetch_playlist_songs(playlist_id)
+#     if not selected_songs:
+#         print("No songs found in this playlist.")
+#         return
 
-    if not selected_songs:
-        print("No songs found in this playlist.")
-        return
+#     songs.sort(key=lambda song: song["title"])
 
-    songs.sort(key=lambda song: song["title"])
+#     print("\n[PLAYLIST]")
 
-    print("\n[PLAYLIST]")
+#     for song in songs:
 
-    for song in songs:
+#         if song["id"] not in selected_songs:
+#             continue
 
-        if song["id"] not in selected_songs:
-            continue
+#         playcount = "0"
+#         rating = "0"
 
-        playcount = "0"
-        rating = "0"
+#         for record in listening:
+#             if record["song_id"] == song["id"]:
+#                 playcount = record["playcount"]
+#                 rating = record["rating"]
 
-        for record in listening:
-            if record["song_id"] == song["id"]:
-                playcount = record["playcount"]
-                rating = record["rating"]
-
-        print("Title:", song["title"])
-        print("Artist:", song["artist"])
-        print("Genre:", song["genre"])
-        print("Play Count:", playcount)
-        print("Rating:", rating)
-        print("--------------------")
-
-# Import the playlist menu from display.py
-from display import playlists_menu, songs_menu
-
-
-# Main program
-def main():
-
-    # Keep showing the main menu until the user exits
-    while True:
-
-        # Display the main menu
-        print("\n[MUSIC PLAYLIST MANAGER]")
-        print("1. Songs")
-        print("2. Playlists")
-        print("3. Listening Log")
-        print("4. Listening Summary")
-        print("5. Export Summary")
-        print("6. Exit")
-
-        # Ask the user to choose an option
-        choice = input("\nEnter your choice: ")
-
-        match(choice):
-            case "1":
-                songs_menu()
-            case "2":
-                playlists_menu()
-            case "3":
-                log_listening()
-            case "4":
-                generate_listening_summary()
-            case "5":
-                print("Export Summary")
-            case "6":
-                print("Goodbye! Thanks for listening!")
-                break
-            case _:
-                print("Invalid choice. Please enter 1-6.")
-
-
-# Start the program
-main()
+#         print("Title:", song["title"])
+#         print("Artist:", song["artist"])
+#         print("Genre:", song["genre"])
+#         print("Play Count:", playcount)
+#         print("Rating:", rating)
+#         print("--------------------")

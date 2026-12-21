@@ -4,7 +4,44 @@ from data import fetch_playlists
 from data import fetch_playlist_songs
 from data import fetch_songs
 from data import fetch_listenings
-from songs import add_song, delete_song, update_song
+from main import export_summary, generate_listening_summary
+from songs import add_song, delete_song, log_listening, update_song
+
+# Main program
+def main_menu():
+
+    # Keep showing the main menu until the user exits
+    while True:
+
+        # Display the main menu
+        print("\n[MUSIC PLAYLIST MANAGER]")
+        print("1. Songs")
+        print("2. Playlists")
+        print("3. Listening Log")
+        print("4. Listening Summary")
+        print("5. Export Summary")
+        print("6. Exit")
+
+        # Ask the user to choose an option
+        choice = input("\nEnter your choice: ")
+
+        match(choice):
+            case "1":
+                songs_menu()
+            case "2":
+                playlists_menu()
+            case "3":
+                log_listening()
+            case "4":
+                display_listening_summary()
+            case "5":
+                export_summary()
+                print("Successfully exported the listening summary into 'summary.txt'.")
+            case "6":
+                print("Goodbye! Thanks for listening!")
+                break
+            case _:
+                print("Invalid choice. Please enter 1-6.")
 
 def songs_menu():
     print("[SONG MENU]")
@@ -259,3 +296,7 @@ def playlists_menu():
             # Handle invalid menu choices
             case _:
                 print("Invalid choice. Please enter 1-4.")
+                
+                
+def display_listening_summary() -> None:
+    print(generate_listening_summary())
