@@ -4,8 +4,14 @@ def fetch_songs() -> list[dict[str, str]]:
     with open("songs.txt", "r") as file:
         for raw_line in file.readlines():
             raw_line = raw_line.strip()
-            
+
+            if not raw_line:
+                continue
+
             raw_song_line: list[str] = raw_line.split("|")
+            if len(raw_song_line) != 4:
+                continue
+
             id = raw_song_line[0]
             title = raw_song_line[1]
             artist = raw_song_line[2]
@@ -89,8 +95,11 @@ def fetch_listenings() -> list[dict[str, str]]:
     with open("listening.txt", "r") as file:
         for _ in file.readlines():
             _ = _.strip()
-            
+
             raw_lines = _.split("|")
+            if len(raw_lines) != 3:
+                continue
+
             raw_listening.append({
                 "song_id": raw_lines[0],
                 "playcount": raw_lines[1],
