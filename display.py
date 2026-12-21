@@ -157,21 +157,21 @@ def add_playlist():
             print("Playlist name cannot contain '|'.")
         name = input("Enter playlist name: ")
 
-    # Ask the user for the playlist genre
-    genre = input("Enter playlist genre: ")
-    while genre == "" or "|" in genre:
-        if genre == "":
-            print("Playlist genre cannot be blank.")
+    # Ask the user for the playlist mood
+    mood = input("Enter playlist mood: ")
+    while mood == "" or "|" in mood:
+        if mood == "":
+            print("Playlist mood cannot be blank.")
         else:
-            print("Playlist genre cannot contain '|'.")
-        genre = input("Enter playlist genre: ")
+            print("Playlist mood cannot contain '|'.")
+        mood = input("Enter playlist mood: ")
 
     # Create a new playlist ID
     new_id = "P" + str(len(playlists) + 1)
 
     # Add the new playlist to playlists.txt
     with open("playlists.txt", "a") as file:
-        file.write(new_id + "|" + name + "|" + genre + "\n")
+        file.write(new_id + "|" + name + "|" + mood + "\n")
 
     # Tell the user that the playlist was created
     print("Playlist added successfully!")

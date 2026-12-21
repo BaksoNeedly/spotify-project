@@ -1,4 +1,0 @@
-S1|Lalu Biru|Eleanor|Sad
-S2|Haryish|Haryish|Happy
-S3|lUIZ|lUIZ|Sad
-S4|Adam|Adam|Happy
