@@ -63,57 +63,43 @@ def songs_menu():
         case _:
             return
 
-# Display all songs inside a selected playlist
 def display_playlist(playlist_id):
 
-    # Get all songs from songs.txt
     songs = fetch_songs()
-
-    # Get listening information from listening.txt
     listening = fetch_listenings()
-
-    # Get the song IDs belonging to the selected playlist
     selected_songs = fetch_playlist_songs(playlist_id)
 
     print("\n[ PLAYLIST ]")
 
-    # Check if the playlist has no songs
     if not selected_songs:
         print("No songs found in this playlist.")
         return
 
-    # Go through every song
+    # Collect the songs that belong to this playlist
+    playlist_songs = []
     for song in songs:
-        song_id = song.get("id")
-        if not song_id:
-            continue
+        if song.get("id") in selected_songs:
+            playlist_songs.append(song)
 
-        # Only display songs that belong to this playlist
-        if song["id"] in selected_songs:
+    # Sort alphabetically by title (ignoring upper/lower case)
+    playlist_songs.sort(key=lambda s: s["title"].lower())
 
-            # Default play count and rating
-            playcount = "0"
-            rating = "0"
+    # Table header
+    print(f"{'TITLE':<22}{'ARTIST':<16}{'GENRE':<12}{'PLAYS':>6}{'RATING':>8}")
+    print("-" * 64)
 
-            # Find the listening information for this song
-            for record in listening:
+    for song in playlist_songs:
 
-                # Check if the listening record belongs to this song
-                if record["song_id"] == song["id"]:
-                    playcount = record["playcount"]
-                    rating = record["rating"]
+        # Default play count and rating
+        playcount = "0"
+        rating = "0"
 
-            # Display the song information
-            print("Song ID:", song["id"])
-            print("Title:", song["title"])
-            print("Artist:", song["artist"])
-            print("Genre:", song["genre"])
-            print("Play Count:", playcount)
-            print("Rating:", rating)
-            print("--------------------")
+        for record in listening:
+            if record["song_id"] == song["id"]:
+                playcount = record["playcount"]
+                rating = record["rating"]
 
-
-
+        print(f"{song['title']:<22}{song['artist']:<16}{song['genre']:<12}{playcount:>6}{rating:>8}")
 # Display all available playlists
 def view_playlists():
 
