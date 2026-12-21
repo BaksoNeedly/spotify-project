@@ -24,23 +24,37 @@ def add_song():
         return
 
     title = input("Song Title: ").strip()
-    while title == "":
-        print("Title cannot be blank.")
+    while title == "" or "|" in title:
+        if title == "":
+            print("Title cannot be blank.")
+        else:
+            print("Title cannot contain '|'.")
         title = input("Song Title: ").strip()
 
     artist = input("Artist: ").strip()
-    while artist == "":
-        print("Artist cannot be blank.")
+    while artist == "" or "|" in artist:
+        if artist == "":
+            print("Artist cannot be blank.")
+        else:
+            print("Artist cannot contain '|'.")
         artist = input("Artist: ").strip()
 
     genre = input("Genre: ").strip()
-    while genre == "":
-        print("Genre cannot be blank.")
+    while genre == "" or "|" in genre:
+        if genre == "":
+            print("Genre cannot be blank.")
+        else:
+            print("Genre cannot contain '|'.")
         genre = input("Genre: ").strip()
 
     file = open("songs.txt", "a")
     file.write(song_id + "|" + title + "|" + artist + "|" + genre + "\n")
     file.close()
+
+    # Add the default listening record for the new song.
+    with open("listening.txt", "a") as file:
+        file.write(song_id + "|0|0\n")
+
     print("Song " + song_id + " added successfully!")
 
 def log_listening():
@@ -103,7 +117,7 @@ def log_listening():
         listening_lines.append(song_id + "|1|" + rating)
 
     with open("listening.txt", "w") as file:
-        file.write("\n".join(listening_lines))
+        file.write("\n".join(listening_lines) + "\n")
 
     print("Listening activity logged!")
     print("Total play count: " + str(playcount))

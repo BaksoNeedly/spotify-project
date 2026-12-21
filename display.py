@@ -164,9 +164,21 @@ def add_playlist():
 
     # Ask the user for the playlist name
     name = input("Enter playlist name: ")
+    while name == "" or "|" in name:
+        if name == "":
+            print("Playlist name cannot be blank.")
+        else:
+            print("Playlist name cannot contain '|'.")
+        name = input("Enter playlist name: ")
 
     # Ask the user for the playlist genre
     genre = input("Enter playlist genre: ")
+    while genre == "" or "|" in genre:
+        if genre == "":
+            print("Playlist genre cannot be blank.")
+        else:
+            print("Playlist genre cannot contain '|'.")
+        genre = input("Enter playlist genre: ")
 
     # Create a new playlist ID
     new_id = "P" + str(len(playlists) + 1)

@@ -1,4 +1,4 @@
-from data import fetch_listening, fetch_playlists, get_top_genre_song
+from data import fetch_listening, fetch_playlists, fetch_songs
 from data import fetch_playlist_songs
 from data import fetch_song
 from data import fetch_listenings
@@ -9,32 +9,42 @@ def export_summary() -> None:
 
 def generate_listening_summary() -> str:
     playlists = fetch_playlists()
-    
-    total_songs_str = "None"
+
+    playlist_summaries: list[str] = []
     for playlist in playlists:
         playlist_id = playlist.get("id", None)
         playlist_name = playlist.get("playlist", None)
         playlist_mood = playlist.get("mood", None)
-        
+
         if not playlist_id or not playlist_name or not playlist_mood:
             continue
-        
-        total_songs_str = ""
+
         playlist_songs = fetch_playlist_songs(playlist_id)
-        total_songs_str += (f"- {playlist_name} ({playlist_id}): {len(playlist_songs)} song(s)\n")
+        playlist_summaries.append(
+            f"- {playlist_name} ({playlist_id}): {len(playlist_songs)} song(s)"
+        )
+
+    total_songs_str = "\n".join(playlist_summaries) if playlist_summaries else "None"
 
     most_played_listening = None
     for listening in fetch_listenings():
         song_id = listening.get("song_id", None)
         playcount = listening.get("playcount", None)
-        rating = listening.get("rating", None)
-        
-        if not song_id or not playcount or not rating:
+
+        if not song_id or not playcount:
             continue
-        
+
+        try:
+            current_playcount = int(playcount)
+        except (TypeError, ValueError):
+            continue
+
+        if current_playcount < 0:
+            continue
+
         if not most_played_listening:
             most_played_listening = listening
-        elif int(most_played_listening.get("playcount", 0)) < int(playcount):
+        elif current_playcount > int(most_played_listening.get("playcount", 0)):
             most_played_listening = listening
 
     desc_most_played_song = None
@@ -51,25 +61,42 @@ def generate_listening_summary() -> str:
                     desc_most_played_song = f"{most_played_song_title} by {most_played_song_artist} ({most_played_playcount} plays)"
                     
     
+    genre_playcounts: dict[str, int] = {}
+    for song in fetch_songs():
+        song_id = song.get("id")
+        genre = song.get("genre")
+        if not song_id or not genre:
+            continue
+
+        listening_song = fetch_listening(song_id)
+        if not listening_song:
+            continue
+
+        try:
+            playcount = int(listening_song.get("playcount", 0))
+        except (TypeError, ValueError):
+            continue
+
+        if playcount > 0:
+            genre_playcounts[genre] = genre_playcounts.get(genre, 0) + playcount
+
     desc_most_played_genre = None
-    top_genre = get_top_genre_song()
-    if top_genre:
-        top_genre_name = top_genre[0]
+    if genre_playcounts:
+        top_genre_name = None
         total_playcount = 0
-        for genre_song in top_genre[1]:
-            genre_song_id = genre_song.get("id")
-            if genre_song_id:
-                genre_listening_song = fetch_listening(genre_song_id)
-                if genre_listening_song:
-                    playcount = genre_listening_song.get("playcount")
-                    if playcount:
-                        total_playcount += int(playcount)
+
+        for genre in genre_playcounts:
+            genre_playcount = genre_playcounts[genre]
+            if top_genre_name is None or genre_playcount > total_playcount:
+                top_genre_name = genre
+                total_playcount = genre_playcount
+
         desc_most_played_genre = f"{top_genre_name} ({total_playcount} plays)"
         
     return (
         "[ LISTENING SUMMARY ]\n"
         "Total Songs per Playlist\n"
-        f"{total_songs_str.rstrip()}\n\n"
+        f"{total_songs_str}\n\n"
         "Most-Played Song:\n"
         f"- {desc_most_played_song if desc_most_played_song is not None else 'None'}\n\n"
         "Most-Played Genre:\n"
@@ -94,7 +121,7 @@ def generate_listening_summary() -> str:
 #         print("No songs found in this playlist.")
 #         return
 
-#     songs.sort(key=lambda song: song["title"])
+#     Sort songs alphabetically by title here.
 
 #     print("\n[PLAYLIST]")
 
