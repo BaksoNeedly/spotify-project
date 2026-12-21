@@ -1,2 +1,2 @@
-S0|No Other Heart|Mac|Sad
 S1|Lalu Biru|Eleanor|Sad
+S2|Haryish|Haryish|Happy
