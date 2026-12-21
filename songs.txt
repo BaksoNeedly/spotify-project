@@ -1,5 +1,2 @@
-S1|MARIPOSA|Peach Tree Rascals|Indie    
-S2|MARIPOSA|Peach Tree Rascals|Indie    
-S4|MARIPOSA|Peach Tree Rascals|Indie
-S5|ADAM|ADAM|ADAM
-S6|ADAMSS|ADAM|ADAAMMM
+S0|No Other Heart|Mac|Sad
+S1|Lalu Biru|Eleanor|Sad

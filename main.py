@@ -1,15 +1,15 @@
-from data import fetch_playlists
+from data import fetch_listening, fetch_playlists, get_top_genre_song
 from data import fetch_playlist_songs
 # from data import fetch_listenings
 from data import fetch_song
 from data import fetch_songs
 from data import fetch_listenings
-from data import fetch_songs_by_genre  
+from songs import log_listening
 
 def generate_listening_summary():
     playlists = fetch_playlists()
     
-    print("=== LISTENING SUMMARY ===")
+    print("[ LISTENING SUMMARY ]")
     print("Total Songs per Playlist:")
     for playlist in playlists:
         playlist_id = playlist.get("id", None)
@@ -51,6 +51,21 @@ def generate_listening_summary():
                     desc_most_played_song = f"{most_played_song_title} by {most_played_song_artist} ({most_played_playcount} plays)"
                     
     print("- " + str(desc_most_played_song if not None else "None"))
+    
+    print("Most Played Genre:")
+    top_genre = get_top_genre_song()
+    if top_genre:
+        top_genre_name = top_genre[0]
+        total_playcount = 0
+        for genre_song in top_genre[1]:
+            genre_song_id = genre_song.get("id")
+            if genre_song_id:
+                genre_listening_song = fetch_listening(genre_song_id)
+                if genre_listening_song:
+                    playcount = genre_listening_song.get("playcount")
+                    if playcount:
+                        total_playcount += int(playcount)
+        print(f"- {top_genre_name} ({str(total_playcount)} plays)")
 
 def display_playlist():
     songs =     fetch_songs()
@@ -95,7 +110,7 @@ def display_playlist():
         print("--------------------")
 
 # Import the playlist menu from display.py
-from display import playlists_menu
+from display import playlists_menu, songs_menu
 
 
 # Main program
@@ -118,13 +133,13 @@ def main():
 
         match(choice):
             case "1":
-                print("Songs menu")
+                songs_menu()
             case "2":
                 playlists_menu()
             case "3":
-                print("Listening Log menu")
+                log_listening()
             case "4":
-                print("Listening Summary menu")
+                generate_listening_summary()
             case "5":
                 print("Export Summary")
             case "6":
@@ -136,94 +151,3 @@ def main():
 
 # Start the program
 main()
-
-import os
-
-from data import get_next_song_id
-
-def add_song():
-    print("Add a new Song")
-
-    song_id = get_next_song_id()
-
-    found = False
-    if os.path.exists("songs.txt"):
-        file = open("songs.txt", "r")
-        for line in file:
-            data = line.split("|")
-            if data[0] == song_id:
-                found = True
-        file.close()
-
-    if found == True:
-        print("This song ID already exists.")
-        return
-
-    title = input("Song Title: ").strip()
-    while title == "":
-        print("Title cannot be blank.")
-        title = input("Song Title: ").strip()
-
-    artist = input("Artist: ").strip()
-    while artist == "":
-        print("Artist cannot be blank.")
-        artist = input("Artist: ").strip()
-
-    genre = input("Genre: ").strip()
-    while genre == "":
-        print("Genre cannot be blank.")
-        genre = input("Genre: ").strip()
-
-    playlist_id = input("Playlist ID: ").strip().upper()
-    while playlist_id == "":
-        print("Playlist ID cannot be blank.")
-        playlist_id = input("Playlist ID: ").strip().upper()
-
-    file = open("songs.txt", "a")
-    file.write("\n" + song_id + "|" + title + "|" + artist + "|" + genre)
-    file.close()
-    print("Song " + song_id + " added successfully!")
-
-def Log_Listening():
-    print("Log Listening Activity")
-
-    if not os.path.exists("songs.txt"):
-        print("No songs saved yet. Add a song first.")
-        return
-
-    song_id = input("Song ID: ").strip().upper()
-
-    file = open("songs.txt", "r")
-    lines = file.readlines()
-    file.close()
-
-    position = -1
-    for i in range(len(lines)):
-        data = lines[i].strip().split("|")
-        if data[0] == song_id:
-            position = i
-
-    if position == -1:
-        print("Song ID not found.")
-        return
-
-    data = lines[position].strip().split("|")
-    print("Song: " + data[1] + " by " + data[2])
-
-    rating = input("Rating (1-5): ").strip()
-    while not rating.isdigit() or int(rating) < 1 or int(rating) > 5:
-        print("Rating must be a whole number from 1 to 5.")
-        rating = input("Rating (1-5): ").strip()
-
-    data[5] = str(int(data[5]) + 1)
-    data[6] = rating
-    lines[position] = "|".join(data) + "\n"
-
-    file = open("songs.txt", "w")
-    for line in lines:
-        file.write(line)
-    file.close()
-
-    print("Listening activity logged!")
-    print("Total play count: " + data[5])
-    print("Latest rating: " + data[6])
