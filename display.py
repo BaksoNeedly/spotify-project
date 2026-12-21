@@ -4,6 +4,27 @@ from data import fetch_playlists
 from data import fetch_playlist_songs
 from data import fetch_songs
 from data import fetch_listenings
+from songs import add_song, delete_song, update_song
+
+def songs_menu():
+    print("[SONG MENU]")
+    print("1. Add Song")
+    print("2. Delete Song")
+    print("3. Update Song")
+    print("4. Return to Menu")
+    
+    choice = input("\nEnter your choice: ")
+    match choice:
+        case "1":
+            add_song()
+        case "2":
+            delete_song()
+        case "3":
+            update_song()
+        case "4":
+            return
+        case _:
+            return
 
 # Display all songs inside a selected playlist
 def display_playlist(playlist_id):
@@ -107,19 +128,15 @@ def add_playlist():
     # Ask the user for the playlist name
     name = input("Enter playlist name: ")
 
-    # Ask the user for the playlist mood
-    mood = input("Enter playlist mood: ")
+    # Ask the user for the playlist genre
+    genre = input("Enter playlist genre: ")
 
     # Create a new playlist ID
     new_id = "P" + str(len(playlists) + 1)
 
     # Add the new playlist to playlists.txt
     with open("playlists.txt", "a") as file:
-        file.write("\n" + new_id + "|" + name + "|" + mood + "\n")
-
-    # Create an empty playlist in playlist_songs.txt
-    with open("playlist_songs.txt", "a") as file:
-        file.write("\n" + new_id + "|\n")
+        file.write(new_id + "|" + name + "|" + genre + "\n")
 
     # Tell the user that the playlist was created
     print("Playlist added successfully!")
